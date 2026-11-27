@@ -101,6 +101,10 @@ section.dark .sec-head .count{color:var(--tape)}
 .card{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);display:flex;flex-direction:column;position:relative}
 .card.sel{outline:3px solid var(--blue);outline-offset:-1px}
 .card[hidden]{display:none}
+.picked{position:absolute;top:10px;right:10px;z-index:2;background:var(--tape);color:var(--ink);border:1.5px solid var(--ink);font:600 12px "IBM Plex Mono",monospace;padding:2px 8px;letter-spacing:.02em}
+.card.is-picked{box-shadow:5px 5px 0 var(--tape)}
+.fchip.pk{border-color:var(--ink);background:var(--tape-soft)}
+.fchip.pk[aria-pressed="true"]{background:var(--tape);color:var(--ink)}
 .rank{position:absolute;top:10px;left:10px;z-index:2;background:var(--ink);color:var(--paper);font:600 13px "IBM Plex Mono",monospace;padding:2px 8px}
 .media{background:#fff;border-bottom:1.5px solid var(--ink)}
 .main{aspect-ratio:4/3;width:100%;object-fit:contain;cursor:zoom-in;background:#fff}
@@ -172,7 +176,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
       <div class="box"><h3 id="box2h"></h3><p id="box2"></p></div>
     </div>
     <p class="legend" id="legend"></p>
-    <div class="filters" id="filters" role="group" aria-label="Filter by price"><span class="lab">Price</span></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter the cards"><span class="lab">Show</span></div>
   </div>
 </header>
 
@@ -195,7 +199,8 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
 const COPY = /*COPY*/;
 const SECS = ['hatke','lore','read','loops','beads','make','nails','face','dress','show','math','do'];
 const DARK = new Set(['hatke','lore','dress','show']);
-const TIERS = [['all','All',()=>true],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35]];
+const PICKSET = new Set(typeof PICKED==='undefined'?[]:PICKED);
+const TIERS = [['all','All',()=>true],['picked','★ Her picks',null],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35]];
 
 const $ = (s,el=document) => el.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -221,8 +226,9 @@ function card(it){
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
     : `<div class="noimg"><span>${esc(it.tile||it.name)}</span></div>`;
-  return `<article class="card" data-id="${it.id}" data-price="${it.price??''}">
-    <span class="rank">#${it.rank}</span>
+  const pk = PICKSET.has(it.id);
+  return `<article class="card${pk?' is-picked':''}" data-id="${it.id}" data-price="${it.price??''}"${pk?' data-picked="1"':''}>
+    <span class="rank">#${it.rank}</span>${pk?'<span class="picked">★ Her pick</span>':''}
     <div class="media">${media}</div>
     <div class="body">
       <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
@@ -258,7 +264,7 @@ function render(){
       <div class="sec-head"><h2>${esc(S[sec]?.title)}</h2><span class="count" data-count="${sec}"></span></div>
       <p class="intro">${esc(S[sec]?.intro)}</p>
       <div class="grid">${items.map(card).join('')}</div>
-      <p class="empty" hidden>Nothing in this price range here.</p>
+      <p class="empty" hidden>Nothing here in this view.</p>
     </div></section>`;
   }).join('') + `<section id="cut"><div class="wrap">
       <div class="sec-head"><h2>${esc(S.cut?.title)}</h2><span class="count">${CUT.length} checked</span></div>
@@ -275,8 +281,8 @@ function render(){
       <div><b>${esc(it.short||it.name)}</b><span>${it.priceLabel?esc(it.priceLabel):money(it.price)}</span></div></a>`).join('');
 
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l,f])=>{
-    const n = ITEMS.filter(i=>k==='all'||(i.price!=null&&f(i.price))).length;
-    return n ? `<button class="fchip" type="button" data-tier="${k}" aria-pressed="${k==='all'}">${l} · ${n}</button>` : '';
+    const n = ITEMS.filter(i=>k==='all'||(k==='picked'?PICKSET.has(i.id):(i.price!=null&&f(i.price)))).length;
+    return n ? `<button class="fchip${k==='picked'?' pk':''}" type="button" data-tier="${k}" aria-pressed="${k==='all'}">${l} · ${n}</button>` : '';
   }).join(''));
 }
 
@@ -288,7 +294,7 @@ function applyTier(k){
     const s = document.getElementById(sec); let n = 0;
     s.querySelectorAll('.card').forEach(c=>{
       const p = c.dataset.price===''?null:+c.dataset.price;
-      const show = k==='all' || (p!=null && f(p)); c.hidden = !show; if (show) n++;
+      const show = k==='all' || (k==='picked' ? c.dataset.picked==='1' : (p!=null && f(p))); c.hidden = !show; if (show) n++;
     });
     $('[data-count]',s).textContent = n + (n===1?' pick':' picks');
     $('.empty',s).hidden = n>0;
