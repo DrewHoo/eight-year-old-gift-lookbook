@@ -11,7 +11,7 @@ const words = copy.h1.split(' '); const lines = []; let cur = '';
 for (const w of words) { if ((cur + ' ' + w).trim().length > 17) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
 lines.push(cur.trim());
 
-const secs = ['hatke','read','beads','make','nails','face','dress','show','math','do'].map(k => copy.sections[k].title);
+const secs = ['hatke','lore','read','loops','beads','make','nails','face','dress','show','math','do'].map(k => copy.sections[k].title);
 const INK = '#1f2340', PAPER = '#f8f2e4', MUTED = '#625e78';
 const C = { r:'#d9506b', y:'#f2c14e', g:'#2a7551', b:'#3a6fd0', p:'#8a55c7', k:'#1f2340', w:'#ffffff' };
 
@@ -48,7 +48,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <text x="60" y="92" font-family="Helvetica, Arial" font-size="22" letter-spacing="3" fill="${MUTED}">A SHOPPING LOOKBOOK</text>
   ${lines.map((l, i) => `<text x="60" y="${196 + i * 82}" font-family="Georgia, serif" font-weight="bold" font-size="68" fill="${INK}">${esc(l)}</text>`).join('')}
   <text x="60" y="${214 + lines.length * 82}" font-family="Helvetica, Arial" font-size="27" fill="${INK}">Gifts for a girl of eight, each under $75</text>
-  ${secs.map((s, i) => `<text x="${60 + (i % 2) * 330}" y="${418 + Math.floor(i / 2) * 29}" font-family="Menlo, monospace" font-size="19" fill="${MUTED}">${esc(s)}</text>`).join('')}
+  ${secs.map((s, i) => `<text x="${60 + (i % 2) * 330}" y="${404 + Math.floor(i / 2) * 28}" font-family="Menlo, monospace" font-size="19" fill="${MUTED}">${esc(s)}</text>`).join('')}
   <text x="760" y="500" font-family="Helvetica, Arial" font-size="20" fill="${MUTED}">drewhoover.com/eight-year-old-gift-lookbook</text>
 </svg>`;
 await sharp(Buffer.from(svg)).png().toFile(new URL('./og.png', import.meta.url).pathname);

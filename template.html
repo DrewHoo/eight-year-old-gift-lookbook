@@ -78,7 +78,9 @@ section{padding:44px 0 40px}
 .sec-head .count{font:500 14px "IBM Plex Mono",monospace;color:var(--muted)}
 .intro{max-width:780px;margin:0 0 22px}
 #hatke{background:#1b2046 radial-gradient(circle at 12% 18%,#f2c14e 0 1.5px,transparent 2px) 0 0/220px 190px}
+#lore{background:#243a2f}
 #read{background:var(--paper)}
+#loops{background:#f6dfd0}
 #beads{background:var(--tape-soft)}
 #make{background:var(--blue-soft)}
 #nails{background:#fbe1e6}
@@ -191,8 +193,8 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
 <script>
 /*DATA*/
 const COPY = /*COPY*/;
-const SECS = ['hatke','read','beads','make','nails','face','dress','show','math','do'];
-const DARK = new Set(['hatke','dress','show']);
+const SECS = ['hatke','lore','read','loops','beads','make','nails','face','dress','show','math','do'];
+const DARK = new Set(['hatke','lore','dress','show']);
 const TIERS = [['all','All',()=>true],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35]];
 
 const $ = (s,el=document) => el.querySelector(s);
