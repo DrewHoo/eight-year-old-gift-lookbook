@@ -7,8 +7,6 @@
 // Second pass the same day: owner cuts, a lore section, a looms-and-tracing section, fewer obvious picks.
 // sec: hatke | lore | read | loops | beads | make | nails | face | dress | show | math | do
 // age = the maker's or seller's label · sup = where a grown-up needs to be · book = the Hatke book the item comes from
-const TOP = ["comic", "beast", "cloak"];
-
 // The cards she shortlisted herself on 2026-11-27, from the page's own shortlist bar (32 gifts, $646.22). The mini beads were on her list and came off the page later, which leaves 31.
 const PICKED = ["whistle", "goblin", "dice", "lightfall", "beadloom", "lightboard", "loopdedoo", "knitter", "crossstitch", "pegboards", "bonsai", "organizer", "keychains", "kiriki", "loom", "kaleidoscope", "pompom", "shrink", "crystalize", "tiedye", "stamping", "presson", "brushpens", "mirror", "bodymark", "tinsel", "uke", "otamatone", "lightbox", "kalimba", "tickets"];
 
