@@ -50,6 +50,7 @@ h1 .tapeband{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .herpicks{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:24px 0 0;max-width:740px;background:var(--tape);color:var(--ink);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
 .herpicks[hidden]{display:none}
 .herpicks p{margin:0;flex:1 1 240px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(21px,2.6vw,27px);line-height:1.15;letter-spacing:-.01em}
+.herpicks .pb{display:block;margin-top:6px;font:500 15px Inter,sans-serif;letter-spacing:0}
 .herpicks button{font:600 15px "IBM Plex Mono",monospace;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);padding:12px 18px;cursor:pointer;touch-action:manipulation}
 .herpicks button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
 .legend{font-size:14px;color:var(--muted);margin:16px 0 0;max-width:900px}
@@ -88,6 +89,12 @@ section.dark .sec-head .count{color:var(--tape)}
 .card[hidden]{display:none}
 .picked{position:absolute;top:10px;right:10px;z-index:2;background:var(--tape);color:var(--ink);border:1.5px solid var(--ink);font:600 12px "IBM Plex Mono",monospace;padding:2px 8px;letter-spacing:.02em}
 .card.is-picked{box-shadow:5px 5px 0 var(--tape)}
+.card.is-bought{box-shadow:none;border-style:dashed}
+.card.is-bought .rank{display:none}
+.card.is-bought .media img,.card.is-bought .noimg{opacity:.35;filter:grayscale(1)}
+.card.is-bought h3,.card.is-bought .price{text-decoration:line-through;text-decoration-thickness:2px}
+.card.is-bought .buy{background:transparent;color:var(--muted);border-color:var(--hair)}
+.boughtflag{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2;background:var(--ink);color:var(--paper);font:700 20px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;white-space:nowrap}
 .rank{position:absolute;top:10px;left:10px;z-index:2;background:var(--ink);color:var(--paper);font:600 13px "IBM Plex Mono",monospace;padding:2px 8px}
 .media{background:#fff;border-bottom:1.5px solid var(--ink)}
 .main{aspect-ratio:4/3;width:100%;object-fit:contain;cursor:zoom-in;background:#fff}
@@ -143,7 +150,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
     <h1 id="h1"></h1>
     <p class="sub" id="sub"></p>
     <div class="herpicks" id="herpicks" hidden>
-      <p><span aria-hidden="true">★</span> She picked <span id="pickN"></span> of these herself.</p>
+      <p><span aria-hidden="true">★</span> She picked <span id="pickN"></span> of these herself.<span class="pb" id="pickBought"></span></p>
       <button type="button" id="pickBtn" aria-pressed="false">Show only her picks</button>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter the cards by price"><span class="lab">Price</span></div>
@@ -177,6 +184,9 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
 // age = the maker's or seller's label · sup = where a grown-up needs to be · book = the Hatke book the item comes from
 // The cards she shortlisted herself on 2026-11-27, from the page's own shortlist bar (32 gifts, $646.22). The mini beads were on her list and came off the page later, which leaves 31.
 const PICKED = ["whistle", "goblin", "dice", "lightfall", "beadloom", "lightboard", "loopdedoo", "knitter", "crossstitch", "pegboards", "bonsai", "organizer", "keychains", "kiriki", "loom", "kaleidoscope", "pompom", "shrink", "crystalize", "tiedye", "stamping", "presson", "brushpens", "mirror", "bodymark", "tinsel", "uke", "otamatone", "lightbox", "kalimba", "tickets"];
+
+// Bought by the family, per Drew on 2026-11-28. Shown as "Bought" so grandparents don't double up.
+const BOUGHT = ["beadloom", "pompom", "loopdedoo", "knitter", "organizer", "pegboards", "kaleidoscope", "loom", "tickets"];
 
 const ITEMS = [
  {"id": "comic", "sec": "hatke", "rank": 1, "brand": "Lulu Jr.", "name": "My Comic Book kit", "url": "https://www.walmart.com/ip/822651153", "via": "Walmart", "price": 29.99, "short": "Make-your-own comic kit", "variant": "She draws the pages, mails them in, and a printed comic comes back", "age": "Ages 6–11 (Lakeshore’s label)", "specs": ["Arrives by Dec 1"], "flags": ["The printed book comes weeks after she mails her pages"], "also": {"label": "$31.99 at Lakeshore", "url": "https://www.lakeshorelearning.com/products/arts-crafts/craft-kits/my-comic-book-create-your-own-comic-kit/p/SUU0016/"}, "imgs": ["https://i5.walmartimages.com/seo/Lulu-Jr-My-Comic-Book-Create-Your-Own-Comic-Book-Craft-Kit_e396b24e-6d53-4b7d-923c-af6e039beebe_1.297e344242801fd3de75a644b3276ebb.jpeg", "https://i5.walmartimages.com/asr/7431b870-5d97-4e6c-9912-0a0ed9452960.221fa2dc319f84ee5baab0f210854ede.jpeg"]},
@@ -292,6 +302,7 @@ const COPY = {"title_options": ["Gifts for an 8-Year-Old Who Loves Ben Hatke and
 const SECS = ['hatke','lore','read','loops','beads','make','nails','face','dress','show','math','do'];
 const DARK = new Set(['hatke','lore','dress','show']);
 const PICKSET = new Set(typeof PICKED==='undefined'?[]:PICKED);
+const BOUGHTSET = new Set(typeof BOUGHT==='undefined'?[]:BOUGHT);
 const TIERS = [['all','All',()=>true],['u15','Under $15',p=>p<15],['u35','$15 to $35',p=>p>=15&&p<=35],['u75','$35 to $75',p=>p>35]];
 
 const $ = (s,el=document) => el.querySelector(s);
@@ -318,9 +329,9 @@ function card(it){
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
     : `<div class="noimg"><span>${esc(it.tile||it.name)}</span></div>`;
-  const pk = PICKSET.has(it.id);
-  return `<article class="card${pk?' is-picked':''}" data-id="${it.id}" data-price="${it.price??''}"${pk?' data-picked="1"':''}>
-    <span class="rank">#${it.rank}</span>${pk?'<span class="picked">★ Her pick</span>':''}
+  const pk = PICKSET.has(it.id), bt = BOUGHTSET.has(it.id);
+  return `<article class="card${pk?' is-picked':''}${bt?' is-bought':''}" data-id="${it.id}" data-price="${it.price??''}"${pk?' data-picked="1"':''}>
+    <span class="rank">#${it.rank}</span>${pk?'<span class="picked">★ Her pick</span>':''}${bt?'<span class="boughtflag">✓ Bought</span>':''}
     <div class="media">${media}</div>
     <div class="body">
       <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
@@ -332,7 +343,7 @@ function card(it){
       <div class="actions">
         <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>
         ${[it.also,it.also2].filter(Boolean).map(a=>`<a class="buy alt" href="${a.url}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>`).join('')}
-        ${it.price!=null?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
+        ${it.price!=null&&!bt?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
       </div>
     </div>
   </article>`;
@@ -347,7 +358,7 @@ function render(){
 
   const S = COPY.sections||{};
   $('#sections').innerHTML = SECS.map(sec=>{
-    const items = ITEMS.filter(i=>i.sec===sec).sort((a,b)=>a.rank-b.rank);
+    const items = ITEMS.filter(i=>i.sec===sec).sort((a,b)=>(BOUGHTSET.has(a.id)-BOUGHTSET.has(b.id))||a.rank-b.rank);
     return `<section id="${sec}"${DARK.has(sec)?' class="dark"':''}><div class="wrap">
       <div class="sec-head"><h2>${esc(S[sec]?.title)}</h2><span class="count" data-count="${sec}"></span></div>
       <div class="grid">${items.map(card).join('')}</div>
@@ -356,7 +367,9 @@ function render(){
   }).join('');
 
   const np = ITEMS.filter(i=>PICKSET.has(i.id)).length;
+  const nb = ITEMS.filter(i=>PICKSET.has(i.id)&&BOUGHTSET.has(i.id)).length;
   if (np){ $('#pickN').textContent = np; $('#herpicks').hidden = false; }
+  if (nb){ $('#pickBought').textContent = ` ${nb} are already bought, so ${np-nb} are still open.`; }
 
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l])=>
     `<button class="fchip" type="button" data-tier="${k}" aria-pressed="${k==='all'}"></button>`).join(''));
