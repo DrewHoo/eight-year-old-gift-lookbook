@@ -10,8 +10,8 @@
 // The cards she shortlisted herself on 2026-11-27, from the page's own shortlist bar (32 gifts, $646.22). The mini beads were on her list and came off the page later, which leaves 31.
 const PICKED = ["whistle", "goblin", "dice", "lightfall", "beadloom", "lightboard", "loopdedoo", "knitter", "crossstitch", "pegboards", "bonsai", "organizer", "keychains", "kiriki", "loom", "kaleidoscope", "pompom", "shrink", "crystalize", "tiedye", "stamping", "presson", "brushpens", "mirror", "bodymark", "tinsel", "uke", "otamatone", "lightbox", "kalimba", "tickets"];
 
-// Bought by the family, per Drew on 2026-11-28 (Lightfall added the same day). Shown as "Bought" so grandparents don't double up.
-const BOUGHT = ["beadloom", "pompom", "loopdedoo", "knitter", "organizer", "pegboards", "kaleidoscope", "loom", "tickets", "lightfall"];
+// Bought by the family, per Drew on 2026-11-28 (Lightfall added the same day, the goblin on 2026-11-29). Shown as "Bought" so grandparents don't double up.
+const BOUGHT = ["beadloom", "pompom", "loopdedoo", "knitter", "organizer", "pegboards", "kaleidoscope", "loom", "tickets", "lightfall", "goblin"];
 
 const ITEMS = [
  {"id": "comic", "sec": "hatke", "rank": 1, "brand": "Lulu Jr.", "name": "My Comic Book kit", "url": "https://www.walmart.com/ip/822651153", "via": "Walmart", "price": 29.99, "short": "Make-your-own comic kit", "variant": "She draws the pages, mails them in, and a printed comic comes back", "age": "Ages 6–11 (Lakeshore’s label)", "specs": ["Arrives by Dec 1"], "flags": ["The printed book comes weeks after she mails her pages"], "also": {"label": "$31.99 at Lakeshore", "url": "https://www.lakeshorelearning.com/products/arts-crafts/craft-kits/my-comic-book-create-your-own-comic-kit/p/SUU0016/"}, "imgs": ["https://i5.walmartimages.com/seo/Lulu-Jr-My-Comic-Book-Create-Your-Own-Comic-Book-Craft-Kit_e396b24e-6d53-4b7d-923c-af6e039beebe_1.297e344242801fd3de75a644b3276ebb.jpeg", "https://i5.walmartimages.com/asr/7431b870-5d97-4e6c-9912-0a0ed9452960.221fa2dc319f84ee5baab0f210854ede.jpeg"]},
