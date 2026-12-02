@@ -92,6 +92,7 @@ section.dark .sec-head .count{color:var(--tape)}
 .card.is-bought{box-shadow:none;border-style:dashed}
 .card.is-bought .rank{display:none}
 .card.is-bought .media img,.card.is-bought .noimg{opacity:.35;filter:grayscale(1)}
+.card.is-bought .noimg{justify-content:flex-end;padding-bottom:5%;font-size:22px}
 .card.is-bought h3,.card.is-bought .price{text-decoration:line-through;text-decoration-thickness:2px}
 .card.is-bought .buy{background:transparent;color:var(--muted);border-color:var(--hair)}
 .boughtflag{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2;background:var(--ink);color:var(--paper);font:700 20px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;white-space:nowrap}
@@ -209,8 +210,8 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
 // The cards she shortlisted herself on 2026-11-27, from the page's own shortlist bar (32 gifts, $646.22). The mini beads were on her list and came off the page later, which leaves 31.
 const PICKED = ["whistle", "goblin", "dice", "lightfall", "beadloom", "lightboard", "loopdedoo", "knitter", "crossstitch", "pegboards", "bonsai", "organizer", "keychains", "kiriki", "loom", "kaleidoscope", "pompom", "shrink", "crystalize", "tiedye", "stamping", "presson", "brushpens", "mirror", "bodymark", "tinsel", "uke", "otamatone", "lightbox", "kalimba", "tickets"];
 
-// Bought by the family, per Drew on 2026-11-28 (Lightfall added the same day, the goblin and the Otamatone on 2026-11-29). Shown as "Bought" so grandparents don't double up.
-const BOUGHT = ["beadloom", "pompom", "loopdedoo", "knitter", "organizer", "pegboards", "kaleidoscope", "loom", "tickets", "lightfall", "goblin", "otamatone"];
+// Bought by the family, per Drew on 2026-11-28 (Lightfall added the same day, the goblin and the Otamatone on 2026-11-29; on 2026-12-02 a locking journal bought somewhere else was added as a card of its own, with no listing, so nobody buys a second). Shown as "Bought" so grandparents don't double up.
+const BOUGHT = ["beadloom", "pompom", "loopdedoo", "knitter", "organizer", "pegboards", "kaleidoscope", "loom", "tickets", "lightfall", "goblin", "otamatone", "journal"];
 
 const ITEMS = [
  {"id": "comic", "sec": "hatke", "rank": 1, "brand": "Lulu Jr.", "name": "My Comic Book kit", "url": "https://www.walmart.com/ip/822651153", "via": "Walmart", "price": 29.99, "short": "Make-your-own comic kit", "variant": "She draws the pages, mails them in, and a printed comic comes back", "age": "Ages 6–11 (Lakeshore’s label)", "specs": ["Arrives by Dec 1"], "flags": ["The printed book comes weeks after she mails her pages"], "also": {"label": "$31.99 at Lakeshore", "url": "https://www.lakeshorelearning.com/products/arts-crafts/craft-kits/my-comic-book-create-your-own-comic-kit/p/SUU0016/"}, "imgs": ["https://i5.walmartimages.com/seo/Lulu-Jr-My-Comic-Book-Create-Your-Own-Comic-Book-Craft-Kit_e396b24e-6d53-4b7d-923c-af6e039beebe_1.297e344242801fd3de75a644b3276ebb.jpeg", "https://i5.walmartimages.com/asr/7431b870-5d97-4e6c-9912-0a0ed9452960.221fa2dc319f84ee5baab0f210854ede.jpeg"]},
@@ -286,7 +287,8 @@ const ITEMS = [
  {"id": "coders", "sec": "math", "rank": 7, "brand": "Gene Luen Yang & Mike Holmes", "name": "Secret Coders, book 1", "url": "https://www.target.com/p/secret-coders-by-gene-luen-yang-paperback/-/A-80951437", "via": "Target", "price": 6.78, "short": "Secret Coders", "variant": "A graphic novel whose mystery runs on binary and logic puzzles", "priceNote": "list $11.99", "specs": ["Six books in the series", "Arrives by Dec 7"], "flags": [], "imgs": ["https://target.scene7.com/is/image/Target/GUEST_434a8077-ca4b-48ad-a1ac-8ff099daea68"]},
  {"id": "mathart", "sec": "math", "rank": 8, "brand": "Karyn Tripp", "name": "Math Art and Drawing Games for Kids", "url": "https://www.target.com/p/math-art-and-drawing-games-for-kids-by-karyn-tripp-paperback/-/A-79175334", "via": "Target", "price": 13.71, "short": "Math art book", "variant": "Projects in tessellation, symmetry and string art", "specs": ["Arrives by Dec 11"], "flags": ["More art than maths"], "imgs": ["https://target.scene7.com/is/image/Target/GUEST_01382135-6f27-4677-b82f-905257f04834"]},
  {"id": "kazoo", "sec": "do", "rank": 1, "brand": "Kazoo", "name": "Kazoo magazine, one year", "url": "https://kazoomagazine.com/products/subscription", "via": "kazoomagazine.com", "price": 60, "short": "Kazoo magazine", "variant": "Four ad-free issues a year, written for girls", "age": "Ages 5–12", "specs": ["Printable gift card on the site"], "flags": ["The first issue may land after Christmas"], "cta": "Subscribe at kazoomagazine.com", "imgs": ["https://cdn.shopify.com/s/files/1/0478/1254/2631/files/Kazoo43Cover3D.jpg", "https://cdn.shopify.com/s/files/1/0478/1254/2631/files/Kazoo43TOCspread.jpg", "https://cdn.shopify.com/s/files/1/0478/1254/2631/files/Kazoo43Packagespread.jpg"]},
- {"id": "doodle", "sec": "do", "rank": 2, "brand": "KiwiCo", "name": "Doodle Crate", "url": "https://www.kiwico.com/doodle", "via": "KiwiCo", "price": 30, "priceLabel": "$30 a crate", "priceNote": "first crate $15 with code BLACKFRIDAY", "short": "Doodle Crate", "variant": "An art or craft project in a box, monthly", "age": "Ages 6–12", "specs": ["A new technique each month"], "flags": ["Renews until you cancel"], "rating": "4.7★ (3,229) at KiwiCo", "cta": "See plans at kiwico.com", "tile": "Doodle Crate", "imgs": []}
+ {"id": "doodle", "sec": "do", "rank": 2, "brand": "KiwiCo", "name": "Doodle Crate", "url": "https://www.kiwico.com/doodle", "via": "KiwiCo", "price": 30, "priceLabel": "$30 a crate", "priceNote": "first crate $15 with code BLACKFRIDAY", "short": "Doodle Crate", "variant": "An art or craft project in a box, monthly", "age": "Ages 6–12", "specs": ["A new technique each month"], "flags": ["Renews until you cancel"], "rating": "4.7★ (3,229) at KiwiCo", "cta": "See plans at kiwico.com", "tile": "Doodle Crate", "imgs": []},
+ {"id": "journal", "sec": "make", "rank": 99, "brand": "Bought off the list", "name": "Locking journal with an invisible-ink pen", "price": null, "tile": "A locking journal and an invisible-ink pen", "imgs": []}
 ];
 
 const CUT = [
@@ -341,7 +343,7 @@ function card(it){
     ...(it.specs||[]).map(s=>`<span class="chip">${esc(s)}</span>`),
     ...(it.flags||[]).map(f=>`<span class="chip flag">${esc(f)}</span>`)
   ].join('');
-  const host = new URL(it.url).hostname.replace(/^www\./,'');
+  const host = it.url ? new URL(it.url).hostname.replace(/^www\./,'') : '';
   const media = imgs.length
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
@@ -351,15 +353,15 @@ function card(it){
     <span class="rank">#${it.rank}</span>${pk?'<span class="picked">★ Her pick</span>':''}${bt?'<span class="boughtflag">✓ Bought</span>':''}
     <div class="media">${media}</div>
     <div class="body">
-      <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
+      <div class="shop">${!it.via||it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
       <div><h3>${esc(it.name)}</h3>${it.variant?`<div class="variant">${esc(it.variant)}</div>`:''}</div>
-      <div class="price">${it.priceLabel?esc(it.priceLabel):money(it.price)}${it.priceNote?` <small>${esc(it.priceNote)}</small>`:''}</div>
+      <div class="price">${it.priceLabel?esc(it.priceLabel):it.price==null?'':money(it.price)}${it.priceNote?` <small>${esc(it.priceNote)}</small>`:''}</div>
       <button class="more" type="button" aria-expanded="false">Details ▾</button>
       <div class="chips">${chips}</div>
       <p class="note">${esc((COPY.notes||{})[it.id]||'')}</p>
       ${it.rating?`<div class="rating">${esc(it.rating)}</div>`:''}
-      <div class="actions">
-        <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>
+      <div class="actions">${it.url?`
+        <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>`:''}
         ${[it.also,it.also2].filter(Boolean).map(a=>`<a class="buy alt" href="${a.url}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>`).join('')}
         ${it.price!=null&&!bt?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
       </div>

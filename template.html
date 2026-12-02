@@ -92,6 +92,7 @@ section.dark .sec-head .count{color:var(--tape)}
 .card.is-bought{box-shadow:none;border-style:dashed}
 .card.is-bought .rank{display:none}
 .card.is-bought .media img,.card.is-bought .noimg{opacity:.35;filter:grayscale(1)}
+.card.is-bought .noimg{justify-content:flex-end;padding-bottom:5%;font-size:22px}
 .card.is-bought h3,.card.is-bought .price{text-decoration:line-through;text-decoration-thickness:2px}
 .card.is-bought .buy{background:transparent;color:var(--muted);border-color:var(--hair)}
 .boughtflag{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2;background:var(--ink);color:var(--paper);font:700 20px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;white-space:nowrap}
@@ -224,7 +225,7 @@ function card(it){
     ...(it.specs||[]).map(s=>`<span class="chip">${esc(s)}</span>`),
     ...(it.flags||[]).map(f=>`<span class="chip flag">${esc(f)}</span>`)
   ].join('');
-  const host = new URL(it.url).hostname.replace(/^www\./,'');
+  const host = it.url ? new URL(it.url).hostname.replace(/^www\./,'') : '';
   const media = imgs.length
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
@@ -234,15 +235,15 @@ function card(it){
     <span class="rank">#${it.rank}</span>${pk?'<span class="picked">★ Her pick</span>':''}${bt?'<span class="boughtflag">✓ Bought</span>':''}
     <div class="media">${media}</div>
     <div class="body">
-      <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
+      <div class="shop">${!it.via||it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
       <div><h3>${esc(it.name)}</h3>${it.variant?`<div class="variant">${esc(it.variant)}</div>`:''}</div>
-      <div class="price">${it.priceLabel?esc(it.priceLabel):money(it.price)}${it.priceNote?` <small>${esc(it.priceNote)}</small>`:''}</div>
+      <div class="price">${it.priceLabel?esc(it.priceLabel):it.price==null?'':money(it.price)}${it.priceNote?` <small>${esc(it.priceNote)}</small>`:''}</div>
       <button class="more" type="button" aria-expanded="false">Details ▾</button>
       <div class="chips">${chips}</div>
       <p class="note">${esc((COPY.notes||{})[it.id]||'')}</p>
       ${it.rating?`<div class="rating">${esc(it.rating)}</div>`:''}
-      <div class="actions">
-        <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>
+      <div class="actions">${it.url?`
+        <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>`:''}
         ${[it.also,it.also2].filter(Boolean).map(a=>`<a class="buy alt" href="${a.url}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>`).join('')}
         ${it.price!=null&&!bt?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
       </div>
